@@ -138,6 +138,29 @@ def test_assemble_local_rows_rejects_an_unknown_group_path(tmp_path: Path):
         )
 
 
+def test_assemble_local_rows_matches_slash_styles(tmp_path: Path):
+    """YAML uses forward slashes; Windows Path(str) may use backslashes."""
+    identity = tmp_path / "identity.json"
+    other = tmp_path / "other.json"
+    row = {
+        "messages": [
+            {"role": "user", "content": "hi"},
+            {"role": "assistant", "content": "hello"},
+        ]
+    }
+    identity.write_text(json.dumps([row, {**row}]), encoding="utf-8")
+    other.write_text(json.dumps([row]), encoding="utf-8")
+    # Simulate a Windows-style key for the group while paths are Path objects.
+    win_style = str(identity).replace("/", "\\")
+    rows = assemble_local_rows(
+        [identity, other],
+        local_repeats=2,
+        repeat_groups=[{"paths": [win_style], "repeats": 5}],
+        min_records=1,
+    )
+    assert len(rows) == 2 * 5 + 1 * 2
+
+
 def test_identity_frames_are_original_chat_rows():
     records = load_records(ROOT / "datasets/community/identity_frames.json", min_records=10)
     prompts = [row["messages"][0]["content"] for row in records]

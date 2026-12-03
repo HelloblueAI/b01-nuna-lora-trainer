@@ -60,6 +60,13 @@ def load_many(paths: list[str | Path], *, min_records: int = 10) -> list[dict[st
     return records
 
 
+def _path_key(path: str | Path) -> str:
+    """Stable path key so Windows Path('a/b') matches YAML 'a/b'."""
+    # Replace before Path(): on POSIX, '\\' is not a separator, so as_posix()
+    # alone would leave Windows-style keys unmatched against forward-slash YAML.
+    return str(path).replace("\\", "/")
+
+
 def assemble_local_rows(
     paths: list[str | Path],
     *,
@@ -78,7 +85,7 @@ def assemble_local_rows(
         raise ValueError(f"local_repeats must be >= 1, got {local_repeats}")
     loaded: dict[str, list[dict[str, Any]]] = {}
     for path in paths:
-        key = str(path)
+        key = _path_key(path)
         if key in loaded:
             raise ValueError(f"training file listed twice: {key}")
         loaded[key] = load_records(path, min_records=1)
@@ -95,7 +102,7 @@ def assemble_local_rows(
         if times < 1:
             raise ValueError(f"repeat group repeats must be >= 1, got {times}")
         for raw in group_paths:
-            key = str(raw)
+            key = _path_key(raw)
             if key not in loaded:
                 raise ValueError(f"repeat group path is not a training file: {key}")
             if key in claimed:
@@ -105,12 +112,13 @@ def assemble_local_rows(
     if not repeat_groups:
         rows: list[dict[str, Any]] = []
         for path in paths:
-            rows.extend(loaded[str(path)])
+            rows.extend(loaded[_path_key(path)])
         rows = rows * local_repeats
     else:
         rows = []
         for path in paths:
-            rows.extend(loaded[str(path)] * weights[str(path)])
+            key = _path_key(path)
+            rows.extend(loaded[key] * weights[key])
     if len(rows) < min_records:
         raise ValueError(f"Need at least {min_records} records, got {len(rows)}")
     return rows
