@@ -7,7 +7,7 @@ body:
     id: gpu
     attributes:
       label: GPU
-      description: UW Bothell has confirmed shared NVIDIA GPUs with at least 8 GB VRAM for the student projects. Student access and training scheduling will be coordinated with UW faculty. Writing probes or community JSON does not need a GPU. Training and generation eval do.
+      description: UW Bothell has confirmed access to shared NVIDIA GPUs with at least 8 GB of VRAM for the student projects. Individual student access and GPU scheduling still need to be coordinated with UW faculty. Writing probes or community JSON does not need a GPU. Training and generation eval do.
       options:
         - Not required
         - Required — schedule access with UW faculty
