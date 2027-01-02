@@ -8,7 +8,7 @@ A merged pull request is credited in the Contributors section of `README.md`: yo
 
 ## GPU and data licensing
 
-UW Bothell has confirmed access to shared NVIDIA GPUs with at least 8 GB of VRAM for the student projects. Individual student access and GPU scheduling still need to be coordinated with UW faculty. `--dry-run` and `--check-only` run on a laptop and in CI.
+GPU tasks require an NVIDIA GPU with at least 8 GB of VRAM. `--dry-run` and `--check-only` run on a laptop and in CI.
 
 | Mark | Meaning |
 | --- | --- |
@@ -50,7 +50,7 @@ python -m b01_nuna_lora.train --dry-run
 python -m b01_nuna_lora.eval --check-only
 ```
 
-GPU training is optional for a docs or data PR and required before a maintainer promotes a probe to `"required": true` or tags a Hub revision. That verification is **needs GPU**. Individual student access and GPU scheduling still need to be coordinated with UW faculty. Official Hub tags require a **generation** eval report.
+GPU training is optional for a docs or data PR and required before a maintainer promotes a probe to `"required": true` or tags a Hub revision. That verification is **needs GPU**. Official Hub tags require a **generation** eval report.
 
 ## Pull requests
 

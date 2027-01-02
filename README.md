@@ -1,6 +1,8 @@
 # b01-nuna-lora-trainer
 
-**UW students:** [UW Student Projects: Start Here](https://github.com/HelloblueAI/.github/blob/main/profile/UW-STUDENT-PROJECTS.md). Claim one listed issue. UW Bothell has confirmed access to shared NVIDIA GPUs with at least 8 GB of VRAM for the student projects. Individual student access and GPU scheduling still need to be coordinated with UW faculty.
+Students & curious minds: Explore our open-source projects, learn through hands-on examples, and experiment at your own pace. Contributions are welcome and entirely optional.
+
+See [Student Guide: Start Here](https://github.com/HelloblueAI/.github/blob/main/profile/STUDENT-GUIDE.md).
 
 Open-source workshop for single-GPU PEFT LoRA SFT. **This is not the production NUna system.** Production NUna is described only at [helloblue.ai/model-card](https://helloblue.ai/model-card). Training, eval, and any Hub upload from this repo do not change that system.
 
@@ -10,7 +12,7 @@ Measured results from real runs on an RTX 4060 — including a case where the ga
 caught the fine-tune destroying a capability the base model had — are in
 [`docs/EVIDENCE.md`](./docs/EVIDENCE.md).
 
-**Looking to contribute?** See our [Good First Issues](https://github.com/HelloblueAI/b01-nuna-lora-trainer/labels/good%20first%20issue) and [Help Wanted](https://github.com/HelloblueAI/b01-nuna-lora-trainer/labels/help%20wanted) tasks. Issues labeled [`needs-gpu`](https://github.com/HelloblueAI/b01-nuna-lora-trainer/labels/needs-gpu) use those shared GPUs. Individual student access and GPU scheduling still need to be coordinated with UW faculty. Issues labeled [`data-license`](https://github.com/HelloblueAI/b01-nuna-lora-trainer/labels/data-license) need a named license in the PR. Adding eval probes and original SFT JSON needs no GPU. Details are in [`CONTRIBUTING.md`](./CONTRIBUTING.md).
+**Looking to contribute?** See our [Good First Issues](https://github.com/HelloblueAI/b01-nuna-lora-trainer/labels/good%20first%20issue) and [Help Wanted](https://github.com/HelloblueAI/b01-nuna-lora-trainer/labels/help%20wanted) tasks. Issues labeled [`needs-gpu`](https://github.com/HelloblueAI/b01-nuna-lora-trainer/labels/needs-gpu) require an NVIDIA GPU with at least 8 GB of VRAM. Issues labeled [`data-license`](https://github.com/HelloblueAI/b01-nuna-lora-trainer/labels/data-license) need a named license in the PR. Adding eval probes and original SFT JSON needs no GPU. Details are in [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
 ## Community
 
