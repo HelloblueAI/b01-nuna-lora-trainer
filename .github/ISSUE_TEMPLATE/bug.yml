@@ -7,10 +7,10 @@ body:
     id: gpu
     attributes:
       label: GPU
-      description: UW Bothell has confirmed access to shared NVIDIA GPUs with at least 8 GB of VRAM for the student projects. Individual student access and GPU scheduling still need to be coordinated with UW faculty. Mark Required only when the bug cannot be shown with --dry-run or --check-only.
+      description: GPU tasks require an NVIDIA GPU with at least 8 GB of VRAM. Mark Required only when the bug cannot be shown with --dry-run or --check-only.
       options:
         - Not required
-        - Required — schedule access with UW faculty
+        - Required — NVIDIA GPU with at least 8 GB of VRAM
     validations:
       required: true
   - type: dropdown
